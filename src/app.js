@@ -20,6 +20,10 @@ app.engine('handlebars', engine({
     runtimeOptions: {
         allowProtoPropertiesByDefault: true,
         allowProtoMethodsByDefault: true
+    },
+    helpers: {
+        multiply: function(a, b) { return (a * b).toFixed(2); },
+        or: function(a, b) { return a || b; }
     }
 }));
 app.set('view engine', 'handlebars');
@@ -31,7 +35,7 @@ app.use('/api/carts', cartsRouter);
 app.use('/', viewsRouter);
 
 // Error handling middleware
-app.use((err, req, res, next) => {
+app.use(function(err, req, res, next) {
     console.error(err.stack);
     res.status(500).json({ status: 'error', message: err.message });
 });
