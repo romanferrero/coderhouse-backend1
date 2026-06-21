@@ -1,0 +1,39 @@
+<div class="detail-container">
+    <a href="/products" class="btn btn-primary" style="margin-bottom:1rem;">&larr; Volver</a>
+    <h2>{{product.title}}</h2>
+    <p class="price">${{product.price}}</p>
+    <p style="margin: 1rem 0;">{{product.description}}</p>
+    <p><strong>Codigo:</strong> {{product.code}}</p>
+    <p><strong>Categoria:</strong> {{product.category}}</p>
+    <p><strong>Stock:</strong> {{product.stock}}</p>
+    <p><strong>Estado:</strong> {{#if product.status}}Disponible{{else}}No disponible{{/if}}</p>
+
+    <div style="margin-top: 1.5rem;">
+        <button class="btn btn-success" id="addToCartBtn" data-product-id="{{product._id}}">
+            Agregar al carrito
+        </button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('addToCartBtn').addEventListener('click', async function () {
+        const productId = this.getAttribute('data-product-id');
+        // Use a default cart or create one
+        let cartId = localStorage.getItem('cartId');
+        if (!cartId) {
+            const res = await fetch('/api/carts', { method: 'POST' });
+            const data = await res.json();
+            cartId = data.payload._id;
+            localStorage.setItem('cartId', cartId);
+        }
+        const res = await fetch(`/api/carts/${cartId}/products/${productId}`, {
+            method: 'POST'
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            alert('Producto agregado al carrito');
+        } else {
+            alert('Error al agregar al carrito');
+        }
+    });
+</script>

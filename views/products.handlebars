@@ -1,0 +1,28 @@
+<h2>Productos</h2>
+
+<div class="product-grid">
+    {{#each products}}
+    <div class="product-card">
+        <h3>{{this.title}}</h3>
+        <p class="price">${{this.price}}</p>
+        <p>{{this.description}}</p>
+        <span class="category">{{this.category}}</span>
+        <p class="stock">Stock: {{this.stock}}</p>
+        <div style="margin-top: 1rem;">
+            <a href="/products/{{this._id}}" class="btn btn-primary">Ver detalle</a>
+        </div>
+    </div>
+    {{/each}}
+</div>
+
+{{#if (or hasPrevPage hasNextPage)}}
+<div class="pagination">
+    {{#if hasPrevPage}}
+        <a href="{{prevLink}}">&#8592; Anterior</a>
+    {{/if}}
+    <span>Pagina {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}
+        <a href="{{nextLink}}">Siguiente &#8594;</a>
+    {{/if}}
+</div>
+{{/if}}
